@@ -140,7 +140,7 @@ function render(){
   const grid=document.createElement('div');grid.className='gallery';
   let entries=projects.filter(p=>p.category===name);
   if(industry&&slug==='social')entries=projects.filter(p=>industryIds[industry].includes(p.id));
-  entries.sort((a,b)=>Number(!!a.moveToEnd)-Number(!!b.moveToEnd)||(b.coverRatio==='4:5')-(a.coverRatio==='4:5'));if(filter==='全部作品'&&slug==='social'){const featured=[744,745,747,751];entries=featured.map(id=>entries.find(p=>p.id===id)).filter(Boolean);}let lastRatio=null;(filter==='全部作品'?entries.slice(0,4):entries).forEach(p=>{const ratio=p.coverRatio||'1:1';if(lastRatio&&lastRatio!==ratio){const br=document.createElement('div');br.className='ratio-break';br.setAttribute('aria-hidden','true');grid.append(br)}grid.append(card(p));lastRatio=ratio});
+  entries.sort((a,b)=>Number(!!a.moveToEnd)-Number(!!b.moveToEnd)||(slug==='event'?Number((a.coverRatio||'1:1')!=='1:1')-Number((b.coverRatio||'1:1')!=='1:1'):(b.coverRatio==='4:5')-(a.coverRatio==='4:5')));if(filter==='全部作品'&&slug==='social'){const featured=[744,745,747,751];entries=featured.map(id=>entries.find(p=>p.id===id)).filter(Boolean);}let lastRatio=null;(filter==='全部作品'?entries.slice(0,4):entries).forEach(p=>{const ratio=p.coverRatio||'1:1';if(lastRatio&&lastRatio!==ratio){const br=document.createElement('div');br.className='ratio-break';br.setAttribute('aria-hidden','true');grid.append(br)}grid.append(card(p));lastRatio=ratio});
   section.append(heading);if(slug==='social'&&filter===name)section.append(sub);section.append(grid);gallery.append(section);
  });
 }
